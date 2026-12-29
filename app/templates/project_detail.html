@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+
+{% block title %}{{ project.title }} | Maja Roczek{% endblock %}
+
+{% block content %}
+<section class="panel prose" style="max-width: 860px; margin: 0 auto;">
+  <header style="margin-bottom: 1.5rem;">
+    <span class="label-caps">{{ project.timeline or 'Case Study' }}</span>
+    <h1>{{ project.title }}</h1>
+    {% if project.subtitle %}
+    <p style="font-size: 1.25rem; color: var(--muted);">{{ project.subtitle }}</p>
+    {% endif %}
+  </header>
+
+  {# Demo media: first element in the article body, sized to the column #}
+  {% if project.image_url %}
+  <figure class="project-hero-media">
+    <img
+      src="{{ project.image_url }}"
+      alt="Demo of {{ project.title }}"
+      onerror="this.parentElement.style.display='none';"
+    >
+    {% if project.subtitle %}
+    <figcaption>{{ project.subtitle }}</figcaption>
+    {% endif %}
+  </figure>
+  {% endif %}
+
+  <div class="actions" style="margin-bottom: 2rem;">
+    {% if project.repo_url %}
+    <a href="{{ project.repo_url }}" target="_blank" rel="noopener noreferrer" class="button">
+      Source {{ icon("arrow-right") }}
+    </a>
+    {% endif %}
+    {% if project.live_url %}
+    <a href="{{ project.live_url }}" target="_blank" rel="noopener noreferrer" class="button button-primary">
+      Visit live site {{ icon("arrow-right") }}
+    </a>
+    {% endif %}
+  </div>
+
+  <div class="prose-content">
+    {{ details_html | safe }}
+  </div>
+
+  <footer style="margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--border);">
+    <h3>Stack</h3>
+    <ul class="tags">
+      {% for tech in project.tech_stack.split(',') %}
+        <li>{{ tech.strip() }}</li>
+      {% endfor %}
+    </ul>
+    {% if project.role or project.timeline %}
+    <p style="margin-top: 1rem; color: var(--muted); font-size: 0.875rem;">
+      {% if project.role %}Role: {{ project.role }}{% endif %}
+      {% if project.role and project.timeline %} · {% endif %}
+      {% if project.timeline %}{{ project.timeline }}{% endif %}
+    </p>
+    {% endif %}
+  </footer>
+
+  <div class="actions" style="margin-top: 2rem;">
+    <a class="button" href="/projects">← All projects</a>
+    <a class="button" href="/">Home</a>
+  </div>
+</section>
+{% endblock %}

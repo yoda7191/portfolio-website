@@ -1,0 +1,33 @@
+<article class="project-card">
+  <div class="project-card-text">
+    <span class="label-caps">
+      {{ project.tech_stack.split(',')[0].strip() }}
+    </span>
+
+    <h2>
+      <a href="/projects/{{ project.slug }}">
+        {{ project.title }}
+      </a>
+    </h2>
+    
+    {% if project.subtitle %}
+    <p style="font-style: italic; color: var(--muted); margin-bottom: 0.5rem;">{{ project.subtitle }}</p>
+    {% endif %}
+
+    <p>{{ project.summary }}</p>
+
+    <ul class="tags">
+      {% for tech in project.tech_stack.split(',') %}
+        <li>{{ tech.strip() }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  <div class="project-card-visual" aria-hidden="true">
+    {% if project.image_url %}
+       <img src="{{ project.image_url }}" alt="{{ project.title }}" style="width:100%; height:100%; object-fit:cover; border-radius: inherit;">
+    {% else %}
+       <code>{{ project.tech_stack }}</code>
+    {% endif %}
+  </div>
+</article>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Maja Roczek{% endblock %}</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to content</a>
+    
+    <header class="site-header">
+    <ul>
+        <li>
+        <a
+            href="/"
+            {% if request.url.path == "/" %}aria-current="page"{% endif %}
+        >
+            Home
+        </a>
+        </li>
+
+        <li>
+        <a
+            href="/projects"
+            {% if request.url.path == "/projects" %}aria-current="page"{% endif %}
+        >
+            Projects
+        </a>
+        </li>
+
+        <li>
+        <a
+            href="/about"
+            {% if request.url.path == "/about" %}aria-current="page"{% endif %}
+        >
+            About
+        </a>
+        </li>
+
+        <li style="margin-left: auto;">
+        <a
+            href="https://github.com/yoda7191"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            GitHub
+        </a>
+        </li>
+    </ul>
+    </header>
+
+    <main id="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Maja Roczek.</p>
+    </footer>
+</body>
+</html>

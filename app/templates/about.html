@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+
+{% block title %}About | Maja Roczek{% endblock %}
+
+{% block content %}
+<section class="panel prose">
+  <h1>About</h1>
+
+  <p>
+    I am a backend developer based in Warsaw. I build Python services,
+    developer tooling, and real-time creative systems.
+  </p>
+
+  <h2>What I work with</h2>
+
+  <ul>
+    <li>
+      <strong>Python backend development</strong>
+      with FastAPI, SQLAlchemy, and PostgreSQL.
+    </li>
+    <li>
+      <strong>Docker</strong>
+      and reproducible local development environments.
+    </li>
+    <li>
+      <strong>TouchDesigner tooling</strong>,
+      including editor-aware project state and developer experience features.
+    </li>
+    <li>
+      <strong>AI-assisted education tools</strong>
+      with a focus on local processing and privacy.
+    </li>
+  </ul>
+
+  <h2>Current focus</h2>
+
+  <p>
+    I am currently focused on backend systems, developer tools,
+    and making creative software projects easier to inspect, manage,
+    and extend.
+  </p>
+
+  <p>
+    Alongside engineering, I am pursuing a part-time master's degree
+    in psychology at SWPS University as a personal interest.
+    It informs how I think about human-computer interaction and
+    developer experience.
+  </p>
+
+  <div class="actions">
+    <a class="button button-primary" href="/projects">
+      See projects {{ icon("arrow-right") }}
+    </a>
+
+    <a
+      class="button"
+      href="https://github.com/yoda7191"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      GitHub
+    </a>
+  </div>
+</section>
+{% endblock %}

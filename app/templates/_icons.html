@@ -1,0 +1,12 @@
+{% macro icon(name) %}
+<svg class="icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    {% if name == "arrow-right" %}
+        <path d="M5 12h14M12 5l7 7-7 7"/>
+    {% elif name == "code" %}
+        <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+    {% else %}
+        <!-- Default placeholder -->
+        <circle cx="12" cy="12" r="10"/>
+    {% endif %}
+</svg>
+{% endmacro %}
