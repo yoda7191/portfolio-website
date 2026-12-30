@@ -1,0 +1,32 @@
+{% if projects %}
+{% set ns = namespace(tools=[]) %}
+{% for project in projects %}
+  {% for tool in project.tech_stack.split(',') %}
+    {% if tool.strip() not in ns.tools %}
+      {% set ns.tools = ns.tools + [tool.strip()] %}
+    {% endif %}
+  {% endfor %}
+{% endfor %}
+
+<div class="network" data-network>
+  <div class="tools">
+    <p id="tools-hint">Pick a technology to see where I used it.</p>
+    <ul aria-describedby="tools-hint">
+      {% for tool in ns.tools %}
+      <li><button type="button" data-tool="{{ tool }}" aria-pressed="false">{{ tool }}</button></li>
+      {% endfor %}
+    </ul>
+    <p class="visually-hidden" role="status" data-network-status></p>
+  </div>
+
+  <svg class="wires" aria-hidden="true" focusable="false"></svg>
+
+  <div class="project-list">
+    {% for project in projects %}
+      {% include "_project_summary.html" %}
+    {% endfor %}
+  </div>
+</div>
+{% else %}
+<p>No projects are published yet. You can find my code on <a href="https://github.com/yoda7191">GitHub</a>.</p>
+{% endif %}

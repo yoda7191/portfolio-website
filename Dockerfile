@@ -1,20 +1,19 @@
+
 FROM ghcr.io/astral-sh/uv:python3.12-bookworm-slim
 
 WORKDIR /app
 
 ENV UV_LINK_MODE=copy
-ENV UV_PYTHON_INSTALL_MIRROR=file:///uv-python-install-cache
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
 
-# Install dependencies first (better layer caching)
 COPY pyproject.toml uv.lock ./
 RUN uv sync --frozen --no-dev
 
-# Copy application code
+COPY alembic.ini ./
+COPY alembic ./alembic
 COPY app ./app
 
-EXPOSE 8000
+EXPOSE 8080
 
-# Use uv run so the venv binary is resolved correctly
-CMD ["uv", "run", "uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["sh", "-c", "uv run --no-sync alembic upgrade head && exec uv run --no-sync uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8080}"]

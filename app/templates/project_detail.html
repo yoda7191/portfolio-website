@@ -1,68 +1,64 @@
 {% extends "base.html" %}
-{% from "_icons.html" import icon %}
 
 {% block title %}{{ project.title }} | Maja Roczek{% endblock %}
 
 {% block content %}
-<section class="panel prose" style="max-width: 860px; margin: 0 auto;">
-  <header style="margin-bottom: 1.5rem;">
-    <span class="label-caps">{{ project.timeline or 'Case Study' }}</span>
+<article class="page">
+  <header class="page-header">
     <h1>{{ project.title }}</h1>
     {% if project.subtitle %}
-    <p style="font-size: 1.25rem; color: var(--muted);">{{ project.subtitle }}</p>
+    <p class="lead">{{ project.subtitle }}</p>
+    {% endif %}
+    {% if project.repo_url or project.live_url %}
+    <div class="actions">
+      {% if project.live_url %}
+      <a class="button button-primary" href="{{ project.live_url }}" target="_blank" rel="noopener noreferrer">Open live demo</a>
+      {% endif %}
+      {% if project.repo_url %}
+      <a class="button" href="{{ project.repo_url }}" target="_blank" rel="noopener noreferrer">View source</a>
+      {% endif %}
+    </div>
     {% endif %}
   </header>
 
-  {# Demo media: first element in the article body, sized to the column #}
   {% if project.image_url %}
-  <figure class="project-hero-media">
-    <img
+  <div class="page-media">
+    {% if project.image_url.endswith('.mp4') %}
+    <video
       src="{{ project.image_url }}"
-      alt="Demo of {{ project.title }}"
-      onerror="this.parentElement.style.display='none';"
-    >
-    {% if project.subtitle %}
-    <figcaption>{{ project.subtitle }}</figcaption>
+      poster="{{ project.image_url | replace('.mp4', '-poster.jpg') }}"
+      width="1918"
+      height="1020"
+      controls
+      muted
+      loop
+      playsinline
+      preload="metadata"
+      aria-label="Demo of {{ project.title }}"
+    ></video>
+    {% else %}
+    <img src="{{ project.image_url }}" alt="Demo of {{ project.title }}">
     {% endif %}
-  </figure>
+  </div>
   {% endif %}
 
-  <div class="actions" style="margin-bottom: 2rem;">
-    {% if project.repo_url %}
-    <a href="{{ project.repo_url }}" target="_blank" rel="noopener noreferrer" class="button">
-      Source {{ icon("arrow-right") }}
-    </a>
-    {% endif %}
-    {% if project.live_url %}
-    <a href="{{ project.live_url }}" target="_blank" rel="noopener noreferrer" class="button button-primary">
-      Visit live site {{ icon("arrow-right") }}
-    </a>
-    {% endif %}
-  </div>
-
-  <div class="prose-content">
+  <div class="prose">
     {{ details_html | safe }}
-  </div>
 
-  <footer style="margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--border);">
-    <h3>Stack</h3>
-    <ul class="tags">
-      {% for tech in project.tech_stack.split(',') %}
-        <li>{{ tech.strip() }}</li>
-      {% endfor %}
-    </ul>
-    {% if project.role or project.timeline %}
-    <p style="margin-top: 1rem; color: var(--muted); font-size: 0.875rem;">
-      {% if project.role %}Role: {{ project.role }}{% endif %}
-      {% if project.role and project.timeline %} · {% endif %}
-      {% if project.timeline %}{{ project.timeline }}{% endif %}
-    </p>
+    {% if project.design_decisions_markdown %}
+    <h2 id="design-decisions">Design decisions</h2>
+    {{ project.design_decisions_markdown | markdown | safe }}
     {% endif %}
-  </footer>
-
-  <div class="actions" style="margin-top: 2rem;">
-    <a class="button" href="/projects">← All projects</a>
-    <a class="button" href="/">Home</a>
   </div>
-</section>
+
+  <dl class="facts">
+    <div><dt>Built with</dt><dd>{{ project.tech_stack }}</dd></div>
+    {% if project.role %}<div><dt>Role</dt><dd>{{ project.role }}</dd></div>{% endif %}
+    {% if project.timeline %}<div><dt>Time</dt><dd>{{ project.timeline }}</dd></div>{% endif %}
+  </dl>
+
+  <div class="actions">
+    <a class="button" href="/projects">All projects</a>
+  </div>
+</article>
 {% endblock %}

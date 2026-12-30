@@ -44,15 +44,6 @@ AsyncSessionLocal = async_sessionmaker(
 
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
-    # We rely on Alembic for schema creation now,
-    # but keep a safety check for fresh installs if desired.
-    # For production, remove this or make it conditional.
-    try:
-        async with engine.begin() as conn:
-            await conn.run_sync(Base.metadata.create_all)
-    except Exception as e:
-        logger.warning(f"Could not auto-create tables (expected if migrated): {e}")
-
     yield
     await engine.dispose()
 
@@ -66,6 +57,7 @@ app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 app.mount("/uploads", StaticFiles(directory=str(UPLOADS_DIR)), name="uploads")
 
 templates = Jinja2Templates(directory=str(TEMPLATES_DIR))
+templates.env.filters["markdown"] = render_markdown_safe
 
 
 def render(
@@ -171,3 +163,8 @@ async def about_page(request: Request) -> HTMLResponse:
 @app.get("/robots.txt", response_class=PlainTextResponse)
 async def robots() -> PlainTextResponse:
     return PlainTextResponse("User-agent: *\nAllow: /\nSitemap: http://localhost:8000/sitemap.xml\n")
+
+
+@app.get("/healthz", response_class=PlainTextResponse)
+async def healthz() -> PlainTextResponse:
+    return PlainTextResponse("ok")

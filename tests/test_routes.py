@@ -100,3 +100,23 @@ async def test_project_detail_404_for_hidden(
 
     resp = await client.get("/projects/secret-project")
     assert resp.status_code == 404
+
+
+async def test_design_decisions_shown_under_project_card(
+        client: AsyncClient,
+        db_session: AsyncSession,
+) -> None:
+    project = Project(
+        slug="with-decisions",
+        title="With Decisions",
+        summary="A test.",
+        design_decisions_markdown="### Why Postgres\nBecause.",
+        tech_stack="Python",
+        is_visible=True,
+    )
+    db_session.add(project)
+    await db_session.commit()
+
+    for url in ("/", "/projects", "/projects/with-decisions"):
+        resp = await client.get(url)
+        assert "Why Postgres" in resp.text

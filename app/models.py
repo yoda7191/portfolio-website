@@ -19,6 +19,7 @@ class Project(Base):
 
     summary: Mapped[str] = mapped_column(Text, nullable=False)  # Short desc for cards
     details_markdown: Mapped[str | None] = mapped_column(Text, nullable=True)  # Long case study
+    design_decisions_markdown: Mapped[str | None] = mapped_column(Text, nullable=True)
 
     tech_stack: Mapped[str] = mapped_column(String(255), nullable=False)  # Comma separated
     tags: Mapped[str | None] = mapped_column(

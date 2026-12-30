@@ -1,66 +1,63 @@
 {% extends "base.html" %}
-{% from "_icons.html" import icon %}
 
 {% block title %}About | Maja Roczek{% endblock %}
 
 {% block content %}
-<section class="panel prose">
-  <h1>About</h1>
+<article class="page">
+  <header class="page-header">
+    <h1>About</h1>
+  </header>
 
-  <p>
-    I am a backend developer based in Warsaw. I build Python services,
-    developer tooling, and real-time creative systems.
-  </p>
+  <div class="prose">
+    <p>
+      I'm Maja, a Python backend developer based in Warsaw. I build web services
+      and the tools developers use around them, and I'm looking for
+      a backend role.
+    </p>
 
-  <h2>What I work with</h2>
+    <h2>What I've worked on</h2>
 
-  <ul>
-    <li>
-      <strong>Python backend development</strong>
-      with FastAPI, SQLAlchemy, and PostgreSQL.
-    </li>
-    <li>
-      <strong>Docker</strong>
-      and reproducible local development environments.
-    </li>
-    <li>
-      <strong>TouchDesigner tooling</strong>,
-      including editor-aware project state and developer experience features.
-    </li>
-    <li>
-      <strong>AI-assisted education tools</strong>
-      with a focus on local processing and privacy.
-    </li>
-  </ul>
+    <p>
+      In a previous role I worked on a version control system for TouchDesigner,
+      a visual programming environment used for interactive installations and
+      live visuals. I also built quick prototypes to the CTO's requirements,
+      working with Python, Linux, Docker and SQLite.
+    </p>
 
-  <h2>Current focus</h2>
+    <p>
+      On my own, I built <a href="/projects/tdx-ide">TDX IDE</a>, a VS Code
+      extension that connects the editor to a running TouchDesigner project.
+    </p>
 
-  <p>
-    I am currently focused on backend systems, developer tools,
-    and making creative software projects easier to inspect, manage,
-    and extend.
-  </p>
+    <h2>What I work with</h2>
 
-  <p>
-    Alongside engineering, I am pursuing a part-time master's degree
-    in psychology at SWPS University as a personal interest.
-    It informs how I think about human-computer interaction and
-    developer experience.
-  </p>
+    <ul>
+      <li>
+        <strong>Backend:</strong>
+        Python, FastAPI, SQLAlchemy, Alembic, PostgreSQL, SQLite
+      </li>
+      <li>
+        <strong>Testing and delivery:</strong>
+        pytest, Testcontainers, Docker, Linux, GitHub Actions
+      </li>
+      <li>
+        <strong>Tooling:</strong>
+        TypeScript, WebSockets, the VS Code API, TouchDesigner
+      </li>
+    </ul>
+
+    <h2>Outside of code</h2>
+
+    <p>
+      I'm also studying for a part-time master's degree in psychology at SWPS
+      University. It is a personal interest, and it shapes how I think about
+      the people who use what I build.
+    </p>
+  </div>
 
   <div class="actions">
-    <a class="button button-primary" href="/projects">
-      See projects {{ icon("arrow-right") }}
-    </a>
-
-    <a
-      class="button"
-      href="https://github.com/yoda7191"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      GitHub
-    </a>
+    <a class="button button-primary" href="/projects">See projects</a>
+    <a class="button" href="https://github.com/yoda7191" target="_blank" rel="noopener noreferrer">GitHub</a>
   </div>
-</section>
+</article>
 {% endblock %}
